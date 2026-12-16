@@ -348,8 +348,8 @@ UPDATE Modifiers SET SubjectRequirementSetId=NULL WHERE ModifierId='FASCISM_ATTA
 UPDATE Modifiers SET SubjectRequirementSetId=NULL WHERE ModifierId='FASCISM_LEGACY_ATTACK_BUFF';
 
 -- Facism rework
--- Martial Law (Joker Card) : War weariness reduction increased to 50% (from 25) and cities with garrisoned units get +10 loyalty per turn (from 4)
-UPDATE ModifierArguments SET Value=50 WHERE ModifierId='MARTIALLAW_OVERALLWARWEARINESS' AND Name='Amount';
+-- Martial Law (Joker Card) : War weariness reduction increased to 50% (from -25) and cities with garrisoned units get +10 loyalty per turn (from 4)
+UPDATE ModifierArguments SET Value=-50 WHERE ModifierId='MARTIALLAW_OVERALLWARWEARINESS' AND Name='Amount';
 UPDATE ModifierArguments SET Value=10 WHERE ModifierId='MARTIALLAW_GARRISONIDENTITY' AND Name='Amount';
 -- Legacy Effect : +5 Combat Strength outside of your home territory (from everywhere). (removed war weariness reduction)
 DELETE FROM GovernmentModifiers WHERE ModifierId='FASCISM_WAR_WEARINESS';
