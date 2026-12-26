@@ -1383,19 +1383,21 @@ function Check_Barbarians()
 		end
 	end	
 	maxCamps = math.floor(maxCamps * 2.25) - 2
+	local spawnChance = iBarbs_Spawn_Chance
 	
 	if BarbsSetting == 2 then
 		maxCamps = maxCamps * 3
 	end
 	if BarbsSetting == 3 then
 		maxCamps = math.max(maxCamps  - 2, 1)
-		iBarbs_Spawn_Chance = iBarbs_Spawn_Chance * 0.66
+		-- Computed from the turn, not stored: a player who rejoins must get the same chance as the others
+		spawnChance = iBarbs_Spawn_Chance * 0.66 ^ (currentTurn - startTurn - 2)
 	end
 		
 	local rng = RandRange(1, 100, "BBG - Check_Barbarians()");
 	rng = rng / 100	
 		
-	if currentCamps < maxCamps and rng < iBarbs_Spawn_Chance then
+	if currentCamps < maxCamps and rng < spawnChance then
 		--print("Total Camp",currentCamps,maxCamps,"Will Add a Barb Camp")
 		AddBarbCamps()
 		else
